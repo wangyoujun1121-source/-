@@ -1,0 +1,497 @@
+﻿<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>從直覺到策略：自媒體內容升級實戰 | 自主學習報告</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Chosen Palette: Warm Neutrals (Stone/Slate) with Indigo accents for a professional, academic, yet modern creator vibe. -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Quick overview of channel stats to hook the reviewer.
+         2. Motivation & PBL: Explains the "Why" and the learning methodology (Problem-Based Learning).
+         3. Evolution Timeline: Interactive vertical steps replacing a boring logbook.
+         4. Workflow Optimization: Interactive tabs showing Before/After (Thumbnail & Subtitles).
+         5. Data Deep Dive: The core insight. Interactive Chart.js comparing SEO/Service content vs Personal Brand content using actual CSV data.
+         6. Conclusion: Strong tie-in to the university department.
+         WHY: This linear but interactive structure guides the professor through a narrative of growth, while allowing them to interact with the data, proving analytical skills. -->
+    <!-- Visualization & Content Choices: 
+         - Stats: Dynamic HTML counters -> Goal: Impress immediately.
+         - Timeline: CSS/HTML styled steps -> Goal: Show structured growth clearly without SVG.
+         - Workflow: JS Tab toggles -> Goal: Contrast intuitive vs systematic processes.
+         - Data Deep Dive: Chart.js Bar Chart -> Goal: Compare "Tree Farm" vs "Vlog" views/CTR to prove the SEO vs Audience loyalty thesis. Highly interactive to engage the professor.
+         - Library: Chart.js for data, Tailwind for responsive layout. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; background-color: #f5f5f4; color: #1e293b; }
+        
+        /* 嚴格控制圖表容器大小，避免版面破裂 */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            min-height: 300px;
+            max-height: 400px;
+        }
+
+        /* 隱藏捲軸但可滾動 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- 導覽列 -->
+    <nav class="fixed top-0 w-full glass-card z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 font-bold text-xl text-indigo-700 tracking-wider">
+                    minecraft_dinosaur
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-slate-600 hover:text-indigo-600 font-medium transition">首頁總覽</a>
+                    <a href="#pbl" class="text-slate-600 hover:text-indigo-600 font-medium transition">學習策略</a>
+                    <a href="#workflow" class="text-slate-600 hover:text-indigo-600 font-medium transition">製程優化</a>
+                    <a href="#data-insight" class="text-slate-600 hover:text-indigo-600 font-medium transition">數據覆盤</a>
+                    <a href="#conclusion" class="text-slate-600 hover:text-indigo-600 font-medium transition">未來展望</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 區塊 1：首頁總覽 (Hero) -->
+    <section id="hero" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2 space-y-6">
+            <div class="inline-block px-3 py-1 bg-indigo-100 text-indigo-800 text-sm font-semibold rounded-full">
+                113 自主學習計畫成果報告
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black leading-tight text-slate-800">
+                從直覺到策略：<br>
+                <span class="text-indigo-600">自媒體內容升級實戰</span>
+            </h1>
+            <p class="text-lg text-slate-600 leading-relaxed">
+                這不是一本單純的 YouTuber 日記，而是一場關於「影像敘事」、「工作流再造」與「受眾心理分析」的實戰研究。從單純玩遊戲，到建立 2.8K 訂閱的自媒體品牌。
+            </p>
+            <div class="flex gap-4 pt-4">
+                <a href="#data-insight" class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-lg hover:bg-indigo-700 transition shadow-lg shadow-indigo-200">
+                    查看核心數據洞察
+                </a>
+            </div>
+        </div>
+        <div class="md:w-1/2 w-full grid grid-cols-2 gap-4">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <div class="text-4xl font-black text-slate-800 mb-2">2,837</div>
+                <div class="text-sm font-medium text-slate-500">頻道總訂閱數</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <div class="text-4xl font-black text-indigo-600 mb-2">36.8K</div>
+                <div class="text-sm font-medium text-slate-500">單支最高觀看次數</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <div class="text-4xl font-black text-slate-800 mb-2">11.55%</div>
+                <div class="text-sm font-medium text-slate-500">最高點閱率 (CTR)</div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 text-center">
+                <div class="text-4xl font-black text-indigo-600 mb-2">210K+</div>
+                <div class="text-sm font-medium text-slate-500">單支最高演算法曝光</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊 2：學習策略與時間軸 (PBL & Timeline) -->
+    <section id="pbl" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-16 max-w-3xl">
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">打破盲目週更，導入「問題導向學習」</h2>
+                <p class="text-slate-600 text-lg">
+                    初期為維持「固定週更」導致技術停滯。我果斷採取**策略性斷更**，不按表操課，而是採用 **PBL (Problem-Based Learning)**：遇到瓶頸 ➔ 主動尋找解法 ➔ 立即實作，建立頻道的長期競爭力。
+                </p>
+            </div>
+
+            <div class="relative border-l-4 border-indigo-100 ml-4 md:ml-0 space-y-12">
+                <!-- 階段 1 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-3 md:-left-3.5 top-1 w-6 h-6 md:w-8 md:h-8 bg-slate-200 rounded-full border-4 border-white flex items-center justify-center text-xs">🔍</div>
+                    <h3 class="text-xl font-bold text-slate-800">階段一：直覺摸索期</h3>
+                    <p class="text-slate-600 mt-2">使用剪映一鏡到底，追求產量。遭遇點擊率低迷、觀眾續看率差的瓶頸。</p>
+                </div>
+                <!-- 階段 2 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-3 md:-left-3.5 top-1 w-6 h-6 md:w-8 md:h-8 bg-indigo-400 rounded-full border-4 border-white flex items-center justify-center text-xs">⚙️</div>
+                    <h3 class="text-xl font-bold text-indigo-600">階段二：沉潛優化期 (策略轉折)</h3>
+                    <p class="text-slate-600 mt-2">暫停更新。透過 YouTube 國內外教學與 Adobe 論壇，自學 Premiere (PR) 與 Photoshop (PS)，導入 AI 工具優化製程。</p>
+                </div>
+                <!-- 階段 3 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-3 md:-left-3.5 top-1 w-6 h-6 md:w-8 md:h-8 bg-indigo-700 rounded-full border-4 border-white flex items-center justify-center text-xs">🚀</div>
+                    <h3 class="text-xl font-bold text-slate-800">階段三：質量堅持期</h3>
+                    <p class="text-slate-600 mt-2">確立「企劃型內容」產製流程。堅持撰寫腳本、修音與特效，寧可拉長製作期，也要確保視聽品質，並開啟數據覆盤思維。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊 3：製程優化 (Workflow) -->
+    <section id="workflow" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">拒絕無效勞動：建立專業級後製製程</h2>
+                <p class="text-slate-600 mt-4 max-w-2xl mx-auto">透過軟體升級與 AI 輔助，將「勞力時間」轉化為「高價值的創作時間」。</p>
+            </div>
+
+            <!-- 互動式頁籤 -->
+            <div class="flex justify-center space-x-4 mb-8">
+                <button onclick="switchTab('visual')" id="tab-visual" class="px-6 py-2 rounded-full font-bold bg-indigo-600 text-white transition">視覺行銷思維</button>
+                <button onclick="switchTab('automation')" id="tab-automation" class="px-6 py-2 rounded-full font-bold bg-white text-slate-600 hover:bg-indigo-50 transition border border-slate-200">半自動工作流</button>
+                <button onclick="switchTab('script')" id="tab-script" class="px-6 py-2 rounded-full font-bold bg-white text-slate-600 hover:bg-indigo-50 transition border border-slate-200">敘事企劃腳本</button>
+            </div>
+
+            <!-- 內容區塊 -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 min-h-[300px]">
+                
+                <!-- 視覺行銷思維 -->
+                <div id="content-visual" class="block animate-fade-in">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">從「單純美觀」到「點擊率導向 (CTR)」</h3>
+                    <p class="text-slate-600 mb-6">屏棄 Canva 套版，自學 Photoshop。設計重點轉向：<strong class="text-indigo-600">放大主體、提升色彩對比度、精簡文字</strong>，將影像視為與觀眾接觸的第一個行銷版面。</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-slate-100 rounded-xl p-4 flex flex-col items-center justify-center border border-slate-200 border-dashed">
+                            <span class="text-slate-400 font-bold mb-2">Before (初期直覺截圖)</span>
+                            <div class="w-full h-32 bg-slate-200 rounded flex items-center justify-center text-slate-400 text-sm">[原味生存#1 縮圖]</div>
+                        </div>
+                        <div class="bg-indigo-50 rounded-xl p-4 flex flex-col items-center justify-center border border-indigo-200">
+                            <span class="text-indigo-600 font-bold mb-2">After (PS 視覺行銷設計)</span>
+                            <div class="w-full h-32 bg-indigo-200 rounded flex items-center justify-center text-indigo-700 font-bold text-sm">[偷塔計畫 / 縮小戰爭 縮圖]</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 半自動工作流 -->
+                <div id="content-automation" class="hidden animate-fade-in">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">AI 輔助字幕，釋放創作能量</h3>
+                    <p class="text-slate-600 mb-6">導入 <code>WhisperDesktop</code> 語音辨識，搭配剪映匯出 SRT，最終整合至 Premiere Pro。將 15 分鐘影片的上字幕時間 <strong class="text-indigo-600">縮短 3 倍</strong>。</p>
+                    <div class="flex flex-col space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-1/4 text-right font-bold text-slate-500">過去 (全手動)</div>
+                            <div class="w-3/4 bg-slate-100 rounded-full h-6 relative overflow-hidden">
+                                <div class="bg-slate-400 h-full w-full"></div>
+                                <span class="absolute inset-0 flex items-center justify-center text-xs text-white font-bold">耗時 45 分鐘 (純勞力)</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-1/4 text-right font-bold text-indigo-600">現在 (半自動)</div>
+                            <div class="w-3/4 flex gap-2 h-6">
+                                <div class="bg-indigo-500 h-full w-1/3 rounded-full relative flex items-center justify-center"><span class="text-xs text-white font-bold">字幕 15m</span></div>
+                                <div class="bg-teal-500 h-full w-2/3 rounded-full relative flex items-center justify-center"><span class="text-xs text-white font-bold px-2 truncate">轉投資於：修音、特效、BGM</span></div>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-500 text-center mt-2">* 整體剪片時間並未縮短，但「高價值創作」的比例大幅提升。</p>
+                    </div>
+                </div>
+
+                <!-- 敘事企劃腳本 -->
+                <div id="content-script" class="hidden animate-fade-in">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">設計「數據鉤子 (Hook)」與場景調度</h3>
+                    <p class="text-slate-600 mb-6">告別一鏡到底。在拍攝前撰寫腳本，精準掌握觀眾情緒起伏與留存率。</p>
+                    <div class="bg-slate-800 rounded-xl p-6 text-slate-300 font-mono text-sm leading-relaxed overflow-x-auto shadow-inner">
+                        <span class="text-slate-500">// 實際腳本節錄片段</span><br>
+                        <span class="text-teal-400">1.開場-提及本集主題(三件事)、換煙囪、說明直播做甚麼</span><br>
+                        <br>
+                        "嘿，又是我迅猛龍！歡迎收看今天的 Minecraft 秋風團 無限軌道計畫～<br>
+                        不然打開數據統計，<span class="bg-yellow-500/20 text-yellow-300 px-1 rounded font-bold" title="利用荒謬數據作為前3秒Hook，引發好奇">我們在這伺服器已經死了34次</span>，有一部分是蠢死的，有一部分是被砍死的...<br>
+                        除此之外，我們要來和豆花一起在雷克斯的暮港車站開店..."<br>
+                        <br>
+                        <span class="text-slate-500">// 策略註解：</span><br>
+                        <span class="text-indigo-300">事前規劃「找豆花會合」、「分頭送禮引流」等互動場景，有效打破單一畫面的沉悶感。</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊 4：數據覆盤 (Data Insight) -->
+    <section id="data-insight" class="py-20 bg-white border-t border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold text-slate-800">演算法的弔詭：一場打破迷思的數據覆盤</h2>
+                <p class="text-slate-600 mt-4 text-lg">
+                    「剪輯品質越高，流量一定越好嗎？」透過 YouTube CSV 後台數據的交叉比對，我得出了傳播學上關於<strong class="text-indigo-600">「受眾需求與內容定位」</strong>的深刻結論。
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-10">
+                <!-- 左側圖表 -->
+                <div class="lg:w-7/12 bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-slate-800" id="chart-title">觀看次數對比 (Views)</h3>
+                        <select id="metric-selector" onchange="updateChart()" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block p-2 outline-none">
+                            <option value="views">觀看次數 (Views)</option>
+                            <option value="ctr">點閱率 (CTR %)</option>
+                            <option value="impressions">曝光次數 (Impressions)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Chart.js 容器 (嚴格遵守設計規範) -->
+                    <div class="chart-container">
+                        <canvas id="insightChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-400 text-center mt-4">* 數據來源：YouTube Studio 匯出之真實後台 CSV 資料</p>
+                </div>
+
+                <!-- 右側論述 -->
+                <div class="lg:w-5/12 flex flex-col justify-center space-y-6">
+                    <div class="bg-indigo-50 rounded-xl p-6 border border-indigo-100">
+                        <h4 class="font-bold text-indigo-800 mb-2 flex items-center">
+                            <span class="text-xl mr-2">🔍</span> 矛盾發現
+                        </h4>
+                        <p class="text-slate-700 text-sm leading-relaxed">
+                            我頻道觀看最高（36.8K）、曝光最高（210K）的影片《全樹種伐木機》，卻是我技術最稚嫩、縮圖最粗糙的早期作品。反觀近期投入大量時間的精緻「娛樂企劃」，流量卻遠不如預期。
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-slate-800 mb-3">深度洞察 (受眾分析)：</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="bg-slate-200 text-slate-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">1</span>
+                                <div>
+                                    <strong class="text-slate-800 block text-sm">資訊落差的紅利 (SEO 服務型)</strong>
+                                    <p class="text-sm text-slate-600 mt-1">《伐木機》高達 60% 流量來自「搜尋」。受眾目的為「解決痛點」，因此包容了粗糙畫質，產生極強的長尾被動流量。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="bg-slate-200 text-slate-600 rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold mr-3 mt-0.5 shrink-0">2</span>
+                                <div>
+                                    <strong class="text-slate-800 block text-sm">情緒價值的門檻 (娛樂企劃型)</strong>
+                                    <p class="text-sm text-slate-600 mt-1">近期企劃高度依賴觀眾對創作者的「人格認同」。在發片頻率不固定的情況下，單靠華麗剪輯無法養成收視習慣與演算法推播。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="border-l-4 border-teal-500 pl-4 py-1">
+                        <strong class="text-slate-800">結論：</strong><br>
+                        <span class="text-slate-600 text-sm">剪輯技術只是傳遞資訊的載體，<strong class="text-teal-600">「受眾定位」與「選題策略」</strong>才是決定內容生死的靈魂。</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 區塊 5：結語 (Conclusion) -->
+    <section id="conclusion" class="py-24 bg-slate-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-black mb-8">從「會做影片的人」到「懂傳播的媒體人」</h2>
+            <div class="space-y-6 text-slate-300 text-lg leading-relaxed text-left md:text-center">
+                <p>
+                    這次的自主學習計畫，讓我掌握了業界標準的軟體技術，並建立起實務的工作流。但我深刻意識到，當頻道試圖從「教學服務」轉型為「娛樂品牌」時，我遇到了一堵單靠網路碎片化自學難以跨越的牆。
+                </p>
+                <p>
+                    我學會了「如何把影片剪得好看（How）」，卻不懂得「如何精準經營閱聽人的心理期待（Why）」。缺乏系統性的學術框架，讓我在迎合市場與自我實現中感到迷惘。
+                </p>
+                <p class="font-bold text-white text-xl pt-4">
+                    這正是為什麼我渴望進入 大眾傳播 / 影像傳播 領域。
+                </p>
+                <p>
+                    我期盼透過大學正規的「傳播理論」、「閱聽人分析」與「媒介策略」訓練，補足我的戰略盲區。將高中三年在泥巴裡打滾累積的實戰技術，結合紮實的學術底蘊，未來成為一名既懂內容產製，又懂市場策略的全方位媒體人。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 py-8 text-center text-slate-500 text-sm">
+        <p>© 2026 minecraft_dinosaur 自主學習計畫成果. Designed for University Application.</p>
+    </footer>
+
+    <!-- JavaScript 邏輯 -->
+    <script>
+        // 1. 製程優化 Tabs 切換邏輯
+        function switchTab(tabId) {
+            // 隱藏所有內容
+            document.getElementById('content-visual').classList.add('hidden');
+            document.getElementById('content-automation').classList.add('hidden');
+            document.getElementById('content-script').classList.add('hidden');
+            
+            // 重置按鈕樣式
+            const btns = ['tab-visual', 'tab-automation', 'tab-script'];
+            btns.forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('bg-indigo-600', 'text-white');
+                el.classList.add('bg-white', 'text-slate-600');
+            });
+
+            // 顯示選擇的內容與按鈕
+            document.getElementById('content-' + tabId).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('bg-white', 'text-slate-600');
+            activeBtn.classList.add('bg-indigo-600', 'text-white');
+        }
+
+        // 2. Chart.js 數據管理與初始化
+        // 這些數據基於使用者上傳的 CSV 進行提煉
+        const reportData = {
+            labels: ['全樹種伐木機\n(早期: 粗糙剪輯 + 強烈教學需求)', '近期娛樂企劃\n(後期: 精緻剪輯 + 娛樂陪伴需求)'],
+            datasets: {
+                views: {
+                    label: '觀看次數 (Views)',
+                    data: [36828, 1523], // 伐木機 vs 代表性娛樂影片(例如 AxOoXLmMPZ0)
+                    backgroundColor: ['rgba(99, 102, 241, 0.8)', 'rgba(148, 163, 184, 0.6)'],
+                    borderColor: ['rgba(99, 102, 241, 1)', 'rgba(148, 163, 184, 1)'],
+                    borderWidth: 1
+                },
+                ctr: {
+                    label: '點閱率 (CTR %)',
+                    data: [11.55, 4.92], // 11.55% vs 近期平均約 4.9%
+                    backgroundColor: ['rgba(20, 184, 166, 0.8)', 'rgba(148, 163, 184, 0.6)'],
+                    borderColor: ['rgba(20, 184, 166, 1)', 'rgba(148, 163, 184, 1)'],
+                    borderWidth: 1
+                },
+                impressions: {
+                    label: '曝光次數 (Impressions)',
+                    data: [211039, 4592], // 211k vs 近期平均
+                    backgroundColor: ['rgba(245, 158, 11, 0.8)', 'rgba(148, 163, 184, 0.6)'],
+                    borderColor: ['rgba(245, 158, 11, 1)', 'rgba(148, 163, 184, 1)'],
+                    borderWidth: 1
+                }
+            }
+        };
+
+        let myChart = null;
+
+        function initChart() {
+            const ctx = document.getElementById('insightChart').getContext('2d');
+            
+            // 設定通用預設字體
+            Chart.defaults.font.family = "'Noto Sans TC', sans-serif";
+            
+            myChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: reportData.labels,
+                    datasets: [reportData.datasets.views] // 初始顯示 Views
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, /* 關鍵：讓圖表充滿 chart-container 容器 */
+                    plugins: {
+                        legend: {
+                            display: false // 隱藏預設圖例，因為用自訂標題說明了
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 14 },
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        // 點閱率加上 % 符號，其他加上千分位
+                                        if(context.dataset.label.includes('CTR')) {
+                                            label += context.parsed.y + '%';
+                                        } else {
+                                            label += new Intl.NumberFormat('en-US').format(context.parsed.y);
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.8)' // slate-200
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    // 若數值過大，顯示 K
+                                    if(value >= 1000) {
+                                        return (value / 1000) + 'K';
+                                    }
+                                    return value;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                // 處理文字換行
+                                callback: function(value, index) {
+                                    const text = reportData.labels[index];
+                                    return text.split('\n');
+                                },
+                                font: {
+                                    size: window.innerWidth < 768 ? 10 : 12
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 800,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // 處理選擇器變更圖表數據
+        function updateChart() {
+            const metric = document.getElementById('metric-selector').value;
+            const titleEl = document.getElementById('chart-title');
+            
+            // 更新標題
+            const titles = {
+                'views': '觀看次數對比 (Views)',
+                'ctr': '點閱率對比 (CTR %)',
+                'impressions': '演算法曝光次數對比 (Impressions)'
+            };
+            titleEl.textContent = titles[metric];
+
+            // 更新圖表資料
+            myChart.data.datasets = [reportData.datasets[metric]];
+            myChart.update();
+        }
+
+        // 平滑滾動邏輯
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 64, // 扣除 navbar 高度
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 頁面載入完成後初始化圖表
+        window.addEventListener('DOMContentLoaded', () => {
+            initChart();
+        });
+
+    </script>
+</body>
+</html>
